@@ -1,0 +1,15 @@
+LingBot-VA Quantization Release
+Copyright 2024-2026 The Robbyant Team Authors.
+
+This distribution includes code adapted from the LingBot-VA project and
+SGPTQ-related code adapted from the FastWAM quantization implementation.
+Copyright and attribution notices embedded in source files are retained.
+
+Files under wan_va/distributed include BSD-licensed portions originating from
+Meta Platforms, Inc. Their original copyright and license notices are retained.
+
+The websocket helper under wan_va/utils/Simple_Remote_Infer carries its own
+legal notice at wan_va/utils/Simple_Remote_Infer/LEGAL.md.
+
+LIBERO, RoboTwin, LeRobot, Wan, Diffusers, Transformers, FlashAttention and
+their assets are external dependencies and are not redistributed here.

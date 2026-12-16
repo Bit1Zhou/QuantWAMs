@@ -1,0 +1,51 @@
+# @package _global_
+
+defaults:
+  - base
+  - override /task: robotwin
+  - _self_
+
+ckpt: null
+gpu_id: 0
+
+model:
+  load_text_encoder: true
+
+EVALUATION:
+  robotwin_root: third_party/RoboTwin
+  policy_name: fastwam_policy
+  task_name: null
+  task_config: demo_randomized
+  instruction_type: unseen
+  eval_num_episodes: 100
+  output_dir: evaluate_results/robotwin/quantwams
+
+  dataset_stats_path: null
+  saliency_cache_path: artifacts/robotwin/saliency_c32.pt
+  quant_checkpoint_path: artifacts/robotwin/quantwams_w8_20_v4.pt
+  calibration_seed: 0
+  w8_frac: 0.20
+  device: cuda
+
+  action_horizon: null
+  replan_steps: 24
+  num_inference_steps: 10
+  sigma_shift: null
+  text_cfg_scale: 1.0
+  negative_prompt: ""
+  rand_device: cpu
+  tiled: false
+  skip_get_obs_within_replan: true
+
+MULTIRUN:
+  num_gpus: 8
+  gpu_ids: null
+  max_tasks_per_gpu: 1
+  tasks_only: null
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null

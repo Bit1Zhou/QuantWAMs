@@ -1,0 +1,14 @@
+QuantWAMs Release
+Copyright 2026 QuantWAMs Authors.
+
+This repository packages the QuantWAMs quantization code and Triton kernels for:
+  - FastWAM (`fastwam/`), adapted from FastWAM (Apache-2.0).
+  - LingBot-VA (`lingbot_va/`), adapted from LingBot-VA / The Robbyant Team
+    (Apache-2.0), including BSD-licensed distributed utilities originating from
+    Meta Platforms, Inc. under `lingbot_va/wan_va/distributed/` and websocket
+    helpers carrying their legal notice at
+    `lingbot_va/wan_va/utils/Simple_Remote_Infer/LEGAL.md`.
+
+All upstream copyright and license notices embedded in source files are retained.
+LIBERO, RoboTwin, LeRobot, Wan, Diffusers, Transformers, FlashAttention, and
+pretrained base weights are external dependencies and are not redistributed here.

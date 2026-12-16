@@ -1,0 +1,37 @@
+diff --git a/envs/robot/robot.py b/envs/robot/robot.py
+index 9dfc08f..0c4c15c 100644
+--- a/envs/robot/robot.py
++++ b/envs/robot/robot.py
+@@ -585,6 +585,23 @@ class Robot:
+             t3d.quaternions.quat2mat(self.right_entity_origion_pose.q).T @ t3d.quaternions.quat2mat(pose.q)
+             @ global_trans_matrix).tolist())
+ 
++    def _safe_mat2quat(self, matrix):
++        matrix = np.asarray(matrix, dtype=np.float64)
++        if np.isfinite(matrix).all():
++            try:
++                return t3d.quaternions.mat2quat(matrix)
++            except np.linalg.LinAlgError:
++                pass
++        try:
++            u, _, vh = np.linalg.svd(np.nan_to_num(matrix, nan=0.0, posinf=0.0, neginf=0.0))
++            rotation = u @ vh
++            if np.linalg.det(rotation) < 0:
++                u[:, -1] *= -1
++                rotation = u @ vh
++            return t3d.quaternions.mat2quat(rotation)
++        except np.linalg.LinAlgError:
++            return np.array([1.0, 0.0, 0.0, 0.0])
++
+     def _trans_endpose(self, arm_tag=None, is_endpose=False):
+         if arm_tag is None:
+             print("No arm tag")
+@@ -599,7 +616,7 @@ class Robot:
+         if is_endpose == False:
+             dis -= 0.12
+         endpose_arr[:3, 3] = ee_pose.p + endpose_arr[:3, :3] @ np.array([dis, 0, 0]).T
+-        res = (endpose_arr[:3, 3].tolist() + t3d.quaternions.mat2quat(endpose_arr[:3, :3]).tolist())
++        res = (endpose_arr[:3, 3].tolist() + self._safe_mat2quat(endpose_arr[:3, :3]).tolist())
+         return res
+ 
+     def _entity_qf(self, entity):

@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+
+# User-provided or locally generated assets
+checkpoints/
+data/
+artifacts/
+outputs/
+logs/
+run/
+visualization/
+diag/
+
+*.pt
+*.pth
+*.safetensors
+*.mp4
+*_pids.txt

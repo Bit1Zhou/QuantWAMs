@@ -1,0 +1,3 @@
+# Install LIBERO itself from its official repository first.
+robosuite==1.4.0
+mujoco

@@ -1,0 +1,11 @@
+artifacts/
+checkpoints/
+data/
+evaluate_results/
+third_party/
+runs/
+*.log
+__pycache__/
+*.py[cod]
+.hydra/
+.cache/

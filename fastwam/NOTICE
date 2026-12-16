@@ -1,0 +1,23 @@
+FastWAM release code is provided under the MIT License in LICENSE, except for
+the third-party portions identified below.
+
+Bundled third-party portions:
+
+- Parts of `src/fastwam/datasets/lerobot/` are derived from Hugging Face
+  LeRobot. Copyright 2024 The HuggingFace Inc. team. Licensed under the
+  Apache License 2.0; see `licenses/Apache-2.0.txt` and the retained file
+  headers. Source: https://github.com/huggingface/lerobot
+- `experiments/libero/libero_utils.py` includes a quaternion conversion
+  derived from robosuite. Copyright 2022 Stanford Vision and Learning Lab
+  and UT Robot Perception and Learning Lab. Licensed under the MIT License;
+  the source attribution is retained in the file.
+
+This distribution does not vendor simulator source, simulator assets, model
+checkpoints, calibration datasets, saliency caches, or quantized artifacts.
+The setup script obtains these third-party projects from upstream:
+
+- LIBERO: https://github.com/Lifelong-Robot-Learning/LIBERO (MIT)
+- RoboTwin: https://github.com/RoboTwin-Platform/RoboTwin (MIT)
+
+Downloaded simulator projects, models, datasets, and assets remain subject to
+their respective licenses and terms. Review their license files before use.
